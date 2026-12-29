@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Updated the locked versions of `serde_json` to 1.0.157 and
+  `pin-project-lite` to 0.2.19. The FFI library now builds without
+  UniFFI's binding generator dependencies unless `bindgen-cli` is enabled.
+
 ## 2.8.0 — 2026-11-17
 
 ### Added

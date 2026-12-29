@@ -29,7 +29,7 @@ required-features = ["bindgen-cli"]
 [features]
 # Pulls uniffi's bindgen CLI helpers. Off by default so production
 # builds of the cdylib don't include the bindgen code.
-bindgen-cli = ["uniffi/cli"]
+bindgen-cli = ["uniffi/cli", "uniffi/cargo-metadata"]
 # Exposes the core's fault-injection seams to THIS crate's tests. Off for
 # production builds; a boundary test that can only ever see a healthy space
 # cannot tell a reported record from a surface that reports nothing.
@@ -42,7 +42,9 @@ hidden-volume = { path = "../hidden-volume", version = "2.8.0" }
 # Audit pass 8 (E5+E6 full): shared self-referential OwnedSpace +
 # run_blocking helpers. Used to be duplicated locally as SpaceInner.
 hidden-volume-rt = { path = "../hidden-volume-rt", version = "2.8.0" }
-uniffi = { version = "0.31", features = ["build", "tokio", "scaffolding-ffi-buffer-fns"] }
+# Proc-macro scaffolding needs neither UDL generation nor Cargo metadata.
+# Keep the template engine and its TOML parser in the opt-in CLI only.
+uniffi = { version = "0.31", default-features = false, features = ["tokio", "scaffolding-ffi-buffer-fns"] }
 thiserror = "1"
 # Required by the async FFI surface: every `async fn` exported via uniffi
 # offloads to `tokio::task::spawn_blocking`. Host-app must run the
