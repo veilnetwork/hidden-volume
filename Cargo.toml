@@ -41,3 +41,7 @@ opt-level = 3
 [profile.bench]
 inherits = "release"
 debug = true
+
+# Use the maintained TOML parser for Askama's build-time template config.
+[patch.crates-io]
+basic-toml = { path = "tools/askama-toml" }

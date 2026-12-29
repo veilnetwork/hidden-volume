@@ -2,11 +2,19 @@
 
 ## [Unreleased]
 
+## 2.8.1 — 2026-12-29
+
 ### Fixed
 
 - Updated the locked versions of `serde_json` to 1.0.157 and
   `pin-project-lite` to 0.2.19. The FFI library now builds without
   UniFFI's binding generator dependencies unless `bindgen-cli` is enabled.
+- The generator now reads Askama configuration through the maintained
+  `toml` parser via a local adapter. Removed the archived parser and its
+  advisory exception. Cargo audit still reports RUSTSEC-2026-0374 by
+  package name. The lockfile entry for `basic-toml` resolves locally to
+  `tools/askama-toml`, which only re-exports `toml::from_str`.
+- Require both Cargo audit and Cargo deny before signing release artifacts.
 
 ## 2.8.0 — 2026-11-17
 

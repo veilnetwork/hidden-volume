@@ -37,6 +37,26 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  audit:
+    name: cargo audit (deps vulnerability scan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+      - run: cargo install --locked cargo-audit --version "^0.22"
+      - run: cargo audit
+
+  deny:
+    name: cargo deny (license / advisory / dup / source)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2
+        with:
+          # Use deny.toml at repo root.
+          command: check
+
   build:
     # Mirrors `ci.yml::release-build` matrix so this workflow is
     # self-contained (no cross-workflow artifact passing). The
@@ -197,7 +217,7 @@ jobs:
 
   sign-and-release:
     name: sign + GitHub Release
-    needs: [build]
+    needs: [build, audit, deny]
     runs-on: ubuntu-latest
     permissions:
       contents: write   # create GitHub Release

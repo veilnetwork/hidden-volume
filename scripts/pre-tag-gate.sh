@@ -47,6 +47,8 @@ skip() {
   SKIPPED+=("$1 — $2")
 }
 
+gate "dependency audit" cargo audit
+gate "dependency policy" cargo deny check
 gate "fmt" cargo fmt --all -- --check
 gate "clippy (all features, warnings deny)" \
   cargo clippy --workspace --all-targets --all-features -- -D warnings
